@@ -9,8 +9,8 @@ function AboutSection({skills} : AboutSectionProp){
         <div className="container">
             <section className="about-card">
                 <div className="about-text">
-                    <h2>Who I am</h2>
-                    <p>I'm a software engineering graduate from ÉTS (Aug. 2026) with four years at the Canada Revenue Agency, front-end and back-end work at a startup, and native mobile development on Parkus, a parking app for Montréal.</p>
+                    <h2>Who am I?</h2>
+                    <p>Software engineering graduate from ÉTS (Aug. 2026) with 5+ years of experience shipping software, from internal tools used daily by CRA agents, to React/Next.js interfaces at a startup, to a native mobile parking app for Montréal. I enjoy turning rough prototypes into fast, polished products.</p>    
                 </div>
                 <div className="about-stack">
                     <h3>Core stack</h3>
