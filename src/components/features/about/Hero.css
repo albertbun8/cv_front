@@ -51,35 +51,6 @@
   margin-top: 8px;
 }
 
-/* ---------- Boutons (réutilisables ailleurs) ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border-radius: 10px;
-  border: 1.5px solid #5B7BB0;
-  color: var(--white);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.15s, border-color 0.15s;
-}
-
-.btn:hover {
-  border-color: var(--accent-light);
-  background: rgba(125, 180, 255, 0.1);
-}
-
-.btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.btn-primary:hover {
-  background: #1D4ED8;
-  border-color: #1D4ED8;
-}
-
 .hero :focus-visible {
   outline-color: var(--accent-light);
 }
