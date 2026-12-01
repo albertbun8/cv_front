@@ -14,7 +14,7 @@ function Hero(){
                     <h1>Hi, I'm Albert</h1>
 
                     <p className="hero-lead">
-                        Full-stack software developer who loves building interfaces people actually enjoy using — from web apps in React to mobile maps rendering 250,000+ features.
+                        Full-stack software developer who loves building interfaces people actually enjoy using. From web apps in React to mobile maps rendering 250,000+ features.
                     </p>
 
                     <div className="hero-actions">

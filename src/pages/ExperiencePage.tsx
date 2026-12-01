@@ -5,7 +5,7 @@ import { experiences } from "../data/experiences"
 function ExperiencePage(){
     return(
         <>
-            <PageHeader title="Experience" lead="Government-scale data tools, a Web3 startup and a native mobile app — most recent first." />
+            <PageHeader title="Experience" lead="Government-scale data tools, a Web3 startup and a native mobile app, most recent first." />
             <ExperienceList
                 experienceList={experiences}
             />
