@@ -1,17 +1,47 @@
-import {  Link, NavLink, Outlet} from 'react-router'
+import {  Link, NavLink, Outlet, useLocation} from 'react-router'
 import './Layout.css'
+import { useState } from 'react'
+
+type NavItem ={
+    to: string,
+    label: string
+}
+
+const navItems: NavItem[] = [
+    {to: "/", label: "About Me"},
+    {to: "/experiences", label: "Experiences"},
+    {to: "/projects", label: "Projects"},
+    {to: "/interests", label: "Interests"},
+]
 
 function Layout(){
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const {pathname} = useLocation()
+    const foundName = navItems.find((item) => pathname === item.to)
+
+    function toggleMenu(){
+        setIsMenuOpen(prev => !prev)
+    }
+
+    function closeMenu(){
+        setIsMenuOpen(false)
+    }
+
     return(
         <>
             <header className='site-header'>
                 <nav className='site-nav'>
-                    <Link className='brand' to={"/"}>Albert Bun</Link>
-                    <div className='nav-links'>
-                        <NavLink className="nav-link" to="/">About Me</NavLink>
-                        <NavLink className="nav-link" to="/experiences">Experiences</NavLink>
-                        <NavLink className="nav-link" to="/projects">Projects</NavLink>
-                        <NavLink className="nav-link" to="/interests">Interests</NavLink>
+                    <Link className='brand' to={"/"} onClick={closeMenu}>Albert Bun</Link>
+                    {foundName && <span className='nav-current'>{foundName.label}</span>}
+                    <button type='button' className='nav-toggle' aria-controls='nav-links' aria-label='Open the menu' aria-expanded={isMenuOpen} onClick={toggleMenu}>
+                        <span className='nav-toggle-bar'></span>
+                        <span className='nav-toggle-bar'></span>
+                        <span className='nav-toggle-bar'></span>
+                    </button>
+                    <div id="nav-links" className={isMenuOpen ? 'nav-links is-open' : 'nav-links'}>
+                        {navItems.map((item) => (
+                            <NavLink key={item.to} className="nav-link" to={item.to} onClick={closeMenu}>{item.label}</NavLink>
+                        ))}
                     </div>
                 </nav>
             </header>

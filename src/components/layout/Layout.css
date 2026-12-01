@@ -2,6 +2,14 @@
 .site-header {
   background: var(--navy);
   padding: 0 var(--gutter);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Les ancres (#contact) ne doivent pas finir cachées sous le header sticky */
+html {
+  scroll-padding-top: 80px;
 }
 
 .site-nav {
@@ -51,6 +59,100 @@
 
 .site-header :focus-visible {
   outline-color: var(--accent-light);
+}
+
+/* Page courante : visible seulement sur mobile (voir media query) */
+.nav-current {
+  display: none;
+}
+
+/* ---------- Bouton hamburger (caché sur desktop) ---------- */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.nav-toggle-bar {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Les 3 barres deviennent un X quand le menu est ouvert (piloté par aria-expanded) */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 600px) {
+  .site-nav {
+    min-height: 64px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Nom de la page courante, à droite du brand ; pousse le hamburger au bout */
+  .nav-current {
+    display: block;
+    margin-right: auto;
+    padding-left: 12px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--nav-text);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  /* Menu fermé par défaut ; .is-open l'affiche sous la barre, pleine largeur */
+  .nav-links {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 12px;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 14px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-link[aria-current="page"] {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 3px 0 0 var(--accent-light);
+    padding-left: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle-bar {
+    transition: none;
+  }
 }
 
 /* ---------- Main ---------- */
